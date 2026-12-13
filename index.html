@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#190d18">
+  <meta name="description" content="Nuclear Gaming — независимая студия разработки игр.">
+  <title>Nuclear Gaming</title>
+  <link rel="stylesheet" href="css/style.css?v=20261213-30">
+</head>
+<body>
+  <main class="scene" id="scene">
+    <div class="scene__background" aria-hidden="true"></div>
+    <div class="scene__clouds" aria-hidden="true"></div>
+    <div class="scene__mountains" aria-hidden="true"></div>
+    <div class="scene__midground" aria-hidden="true"></div>
+    <div class="scene__birds" aria-hidden="true"></div>
+    <div class="scene__forest" aria-hidden="true"></div>
+    <div class="scene__shade" aria-hidden="true"></div>
+    <header class="header"><a class="brand" href="#" aria-label="Nuclear Gaming — на главную"><img src="images/logo-white.png" alt=""><span>NUCLEAR<br>GAMING</span></a><nav class="header__nav" aria-label="Основная навигация"><a href="#projects" data-panel="projects">Projects</a><a href="#about" data-panel="about">About</a></nav></header>
+    <div class="content" aria-hidden="true"></div>
+    <section class="social" id="social" aria-label="Социальные сети">
+	<div class="social__items">
+      <!-- Замените # на адреса сообществ. -->
+      <a class="social__item" href="https://vk.ru/nuclear.gaming" aria-label="ВКонтакте"><img src="images/vk-worn.png" alt=""><div><strong>ВКонтакте</strong></div></a>
+      <a class="social__item" href="#" aria-label="Telegram"><img src="images/telegram-worn.png" alt=""><div><strong>Telegram</strong></div></a>
+      <a class="social__item" href="https://lolka.gg/erMlyMaIF" aria-label="Lolka"><img src="images/lolka-worn.png" alt=""><div><strong>Lolka</strong></div></a>
+    </div></section>
+    <footer><span>© NUCLEAR GAMING</span><span>СДЕЛАНО С ЛЮБОВЬЮ К ИГРАМ</span></footer>
+  </main>
+  <dialog class="info-dialog" aria-labelledby="dialog-title">
+    <div class="info-dialog__top"><h1 class="info-dialog__brand" id="dialog-title"></h1><button class="info-dialog__close" type="button" aria-label="Закрыть">×</button></div>
+    <div class="project" data-content="projects" hidden>
+      <div class="project__media">
+      <img class="project__image" src="alpinetrottle/alpine_throttle_04.png" alt="Alpine Throttle: мотоциклист преодолевает каменистый склон">
+      </div>
+      <div class="project__body">
+        <span class="project__status">В разработке</span>
+        <h2>Alpine Throttle</h2>
+        <p>Аркадный мототриал, в котором важны скорость, баланс и смелость. Оседлайте мотоцикл и преодолевайте крутые подъёмы, пропасти и необычные препятствия.</p>
+        <p>Одни трассы потребуют найти путь и разгадать головоломку, другие — разогнаться, прыгнуть и выполнить трюк. Проходите уровни на время, улучшайте рекорды и соревнуйтесь с друзьями по очереди на одном устройстве.</p>
+        <p>Создавайте собственные уровни в редакторе, проверяйте их в заезде и делитесь с друзьями.</p>
+      </div>
+      <div class="project__footer"><a class="project__play" href="https://vk.ru/games/app54960113">Играть в VK <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <div class="info-dialog__text" data-content="about" hidden>
+      <p>Я люблю игры за возможность оказаться в другом мире, испытать яркие эмоции и надолго запомнить пережитые истории. Поэтому мне хочется не только играть, но и создавать собственные проекты — бомбические игры, в которые интересно погрузиться и которыми хочется поделиться с друзьями.</p>
+      <p> Nuclear Gaming пока только начинает свой путь. Впереди ещё много работы, идей и того, чему предстоит научиться. Я надеюсь, что однажды из этих стараний вырастет настоящая студия, а её игры найдут своих игроков.</p>
+    </div>
+  </dialog>
+  <script>
+    const infoDialog = document.querySelector('.info-dialog');
+    const dialogTitle = document.getElementById('dialog-title');
+    const panels = document.querySelectorAll('[data-content]');
+    function positionDialog() {
+      const topLine = document.querySelector('.header').getBoundingClientRect().bottom;
+      const bottomLine = document.querySelector('.social').getBoundingClientRect().top;
+      const top = Math.max(20, topLine + 20);
+      const bottom = Math.min(window.innerHeight - 20, bottomLine - 20);
+      infoDialog.style.setProperty('--dialog-top', `${top}px`);
+      infoDialog.style.setProperty('--dialog-height', `${Math.max(100, bottom - top)}px`);
+    }
+    window.addEventListener('resize', () => { if (infoDialog.open) positionDialog(); });
+    window.addEventListener('scroll', () => { if (infoDialog.open) positionDialog(); }, { passive: true });
+    document.querySelectorAll('[data-panel]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        event.preventDefault();
+        dialogTitle.textContent = link.textContent.trim();
+        panels.forEach((panel) => { panel.hidden = panel.dataset.content !== link.dataset.panel; });
+        infoDialog.scrollTop = 0;
+        positionDialog();
+        if (!infoDialog.open) infoDialog.show();
+      });
+    });
+    document.querySelector('.info-dialog__close').addEventListener('click', () => infoDialog.close());
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && infoDialog.open) infoDialog.close();
+    });
+    document.addEventListener('click', (event) => {
+      if (infoDialog.open && !infoDialog.contains(event.target) && !event.target.closest('[data-panel]')) infoDialog.close();
+    });
+
+    const scene = document.getElementById('scene');
+    const layers = [
+      ['background', -8, -4],
+      ['clouds', -14, -5],
+      ['birds', -33.75, -9],
+      ['mountains', 8, 4],
+      ['midground', 18, 8],
+      ['forest', 30, 14]
+    ];
+    function moveLayers(x, y) {
+      for (const [layer, horizontal, vertical] of layers) {
+        scene.style.setProperty(`--${layer}-x`, `${(x * horizontal).toFixed(1)}px`);
+        scene.style.setProperty(`--${layer}-y`, `${(y * vertical).toFixed(1)}px`);
+      }
+    }
+    window.addEventListener('pointermove', (event) => {
+      if (event.pointerType === 'touch') return;
+      const x = event.clientX / window.innerWidth - 0.5;
+      const y = event.clientY / window.innerHeight - 0.5;
+      moveLayers(x, y);
+    });
+    document.addEventListener('pointerleave', () => moveLayers(0, 0));
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
